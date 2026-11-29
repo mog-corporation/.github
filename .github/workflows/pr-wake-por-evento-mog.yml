@@ -94,7 +94,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: mog-corporation/mog-universe
-          ref: main
+          ref: f7b0c69a12fcaf5a24c3b011c3eadbd0d6195c84
           path: _mog_universe_canon
           sparse-checkout: governance/control-plane
           fetch-depth: 1
