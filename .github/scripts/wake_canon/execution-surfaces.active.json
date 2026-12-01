@@ -1,0 +1,879 @@
+{
+  "schema": "mog.execution-surfaces.v2",
+  "updated_at": "2026-11-01",
+  "selection_contract": {
+    "provider_registry": "open_dynamic",
+    "single_provider_dependency_forbidden": true,
+    "credentials_in_registry_forbidden": true,
+    "unmeasured_provider_selectable": false,
+    "promotional_credit_changes_authority": false,
+    "promotion_effect": "marginal_cost_only",
+    "model_selection": "runtime_capability_quality_quota_cost",
+    "failover_preserves": [
+      "job_id",
+      "correlation",
+      "claim",
+      "owner",
+      "verifier",
+      "effect_class"
+    ],
+    "surface_registry": "open_dynamic",
+    "execution_modes": [
+      "CONTINUOUS",
+      "EVENT_DRIVEN",
+      "SCHEDULED_BACKSTOP"
+    ],
+    "continuous_only_while_local_transition_executable": true,
+    "external_wait_mode": "SCHEDULED_BACKSTOP",
+    "future_surface_onboarding": "same_schema_same_gates_no_router_code_change"
+  },
+  "automation_contract": {
+    "canonical_watcher": "antigravity_app_schedule",
+    "watcher_runs_in": "antigravity_desktop_app",
+    "watcher_state": "NO_MEDIDO",
+    "watcher_pending_measurements": [
+      "first_scheduled_run_reads_bus",
+      "single_schedule_instance",
+      "no_run_while_goal_active"
+    ],
+    "continuity": "antigravity_app_goal",
+    "single_instance_required": true,
+    "classic_schedule_sidecar_forbidden": true,
+    "bus_wakes_surface": false,
+    "wake_source": "app_schedule_reads_bus",
+    "retired_watchers": [
+      "martillo_vigia_segundo_plano.py"
+    ],
+    "retired_transports": [
+      "antigravity_cli",
+      "antigravity_remote_control"
+    ],
+    "preferred_runtime_mode": "EVENT_DRIVEN",
+    "continuous_condition": "local_transition_executable",
+    "scheduled_backstop_condition": "external_wait_or_no_material_delta",
+    "scheduled_backstop_interval_hours": 12
+  },
+  "provider_candidates": [
+    {
+      "provider_id": "agentrouter",
+      "role": "multiprovider_gateway",
+      "state": "NO_MEDIDO",
+      "selectable": false,
+      "authority": false,
+      "credential_ref": "env:AGENTROUTER_API_KEY",
+      "credentials_embedded": false,
+      "protocols": {
+        "openai_compatible": "https://agentrouter.org/v1",
+        "anthropic_compatible": "https://agentrouter.org"
+      },
+      "required_measurements": [
+        "authenticated_identity",
+        "live_model_inventory",
+        "quota_remaining",
+        "reversible_read_canary",
+        "reversible_write_canary",
+        "latency",
+        "marginal_cost",
+        "quality"
+      ],
+      "promotion_effect": "marginal_cost_only",
+      "routing_rule": "eligible only after fresh measurement and independent readback; never the sole provider"
+    }
+  ],
+  "surface_candidates": [
+    {
+      "surface_id": "suite-vm",
+      "class": "capa_3_machine",
+      "state": "NO_MEDIDO",
+      "selectable": false,
+      "transports": [
+        "remote_devices",
+        "desktop_commander_mcp"
+      ],
+      "runtime_binding": {
+        "adapter": "governance/control-plane/suite_vm_binding.py",
+        "skill": "desktop-commander-mog",
+        "external_mcp": "desktop-commander",
+        "distribution": "external_runtime_dependency",
+        "version_policy": "runtime_reported_required",
+        "digest_policy": "runtime_reported_required",
+        "configuration_source": "suite_vm_runtime",
+        "production_identity_required": true,
+        "candidate_canary_owner": "claudio-ingeniero",
+        "required_tools": [
+          "list_devices",
+          "get_config",
+          "start_process",
+          "read_process_output",
+          "read_file"
+        ],
+        "freshness_seconds": 300
+      },
+      "verified_capabilities": [],
+      "pending_capabilities": [
+        "vm_identity",
+        "suite_identity",
+        "tool_inventory",
+        "allowed_directories",
+        "job_claim_lease_fence",
+        "readonly_canary",
+        "independent_readback"
+      ],
+      "authorized_effect_classes": [
+        "READ_ONLY",
+        "WRITE_LOCAL",
+        "WRITE_REVERSIBLE"
+      ],
+      "max_wip_owner": 1,
+      "claim_mode": "CAS",
+      "writer_verifier_separated": true,
+      "credentials_embedded": false,
+      "readback_required": true
+    },
+    {
+      "surface_id": "ingenieria-qoder",
+      "class": "capa_3",
+      "state": "AVAILABLE",
+      "selectable": true,
+      "transports": [
+        "qoder_cli",
+        "qoder_remote_control"
+      ],
+      "runtime_binding": {
+        "adapter": "governance/control-plane/qoder_mog_binding.py",
+        "executable_discovery": [
+          "env:QODER_CLI",
+          "PATH:qoder",
+          "PATH:qodercli"
+        ],
+        "inventory_command": "--list-models",
+        "selection_source": "live_inventory",
+        "model_policy": {
+          "default": [
+            "Auto"
+          ],
+          "low_cost": [
+            "Efficient",
+            "Qwen3.8-Flash",
+            "DeepSeek-Flash"
+          ],
+          "reversible_write": [
+            "Qwen3.8-Flash",
+            "Performance",
+            "Auto"
+          ],
+          "architecture": [
+            "Ultimate",
+            "Qwen3.8-Max",
+            "Performance"
+          ]
+        },
+        "permission_mode": "accept_edits",
+        "production_identity_required": true,
+        "candidate_canary_owner": "ingenieria-antigravity"
+      },
+      "observed_models": [
+        "Auto",
+        "Ultimate",
+        "Performance",
+        "Efficient",
+        "Sonus",
+        "Cantus",
+        "Qwen3.8-Max",
+        "Qwen3.8-Flash",
+        "Qwen3.7-Max",
+        "Qwen3.7-Plus",
+        "Kimi-K3",
+        "Kimi-K2.8-Preview",
+        "GLM-5.3",
+        "GLM-5.3-Flash",
+        "DeepSeek-V4-Pro",
+        "DeepSeek-Flash",
+        "MiniMax-M3"
+      ],
+      "verified_capabilities": [
+        "authenticated_identity",
+        "read_canary",
+        "live_model_inventory",
+        "isolated_reversible_write_canary",
+        "rollback_readback",
+        "suite_identity",
+        "bus",
+        "claim_cas_as_qoder",
+        "independent_readback"
+      ],
+      "pending_capabilities": [],
+      "verification": {
+        "job_id": "j0704bc795424",
+        "job_version": 5,
+        "verdict": "CONFORME",
+        "verifier": "ingenieria-maq-verificador",
+        "evidence_id": "108BJLSiZa9tQuFVtzf-MeHNtNUCJH2zK",
+        "evidence_md5": "c94516457251369aef7c85598b859805",
+        "served_revision": "suite-mog-00626-j65",
+        "secret_binding": "headersHelper",
+        "inline_authorization_forbidden": true
+      },
+      "authorized_effect_classes": [
+        "READ_ONLY",
+        "WRITE_LOCAL",
+        "WRITE_REVERSIBLE"
+      ],
+      "max_wip_owner": 1,
+      "claim_mode": "CAS",
+      "writer_verifier_separated": true,
+      "credentials_embedded": false,
+      "readback_required": true
+    },
+    {
+      "surface_id": "ingenieria-tldraw",
+      "class": "capa_3_visual",
+      "state": "NO_MEDIDO",
+      "selectable": false,
+      "transports": [
+        "tldraw_agent_ui",
+        "tldraw_agent_programmatic"
+      ],
+      "runtime_binding": {
+        "adapter": "governance/control-plane/tldraw_mog_binding.py",
+        "contract": "governance/control-plane/tldraw-mog.contract.json",
+        "upstream_template": "npm create tldraw@latest -- --template agent",
+        "editor_api": "Editor.run",
+        "selection_source": "live_provider_inventory",
+        "live_state_helper": "env:MOG_TLDRAW_LIVE_STATE_HELPER",
+        "model_inventory_helper": "env:MOG_TLDRAW_MODEL_INVENTORY_HELPER",
+        "freshness_seconds": 300,
+        "model_policy": "runtime_capability_quality_quota_cost",
+        "production_identity_required": true,
+        "candidate_canary_owner": "ingenieria-antigravity"
+      },
+      "verified_capabilities": [],
+      "pending_capabilities": [
+        "authenticated_identity",
+        "suite_identity",
+        "bus",
+        "claim_cas_as_tldraw",
+        "readonly_canvas_canary",
+        "isolated_reversible_write_canary",
+        "rollback_readback",
+        "live_provider_inventory",
+        "independent_readback"
+      ],
+      "authorized_effect_classes": [
+        "READ_ONLY",
+        "WRITE_REVERSIBLE"
+      ],
+      "max_wip_owner": 1,
+      "claim_mode": "CAS",
+      "writer_verifier_separated": true,
+      "credentials_embedded": false,
+      "readback_required": true
+    },
+    {
+      "state": "NO_MEDIDO",
+      "selectable": false,
+      "authorized_effect_classes": [
+        "READ_ONLY",
+        "WRITE_LOCAL",
+        "WRITE_REVERSIBLE"
+      ],
+      "max_wip_owner": 1,
+      "claim_mode": "CAS",
+      "writer_verifier_separated": true,
+      "credentials_embedded": false,
+      "readback_required": true,
+      "verified_capabilities": [],
+      "pending_capabilities": [
+        "authenticated_identity",
+        "suite_identity",
+        "bus",
+        "served_plan",
+        "claim_cas",
+        "fresh_tool_inventory",
+        "quota_remaining",
+        "marginal_cost",
+        "quality",
+        "latency",
+        "readonly_canary",
+        "isolated_reversible_write_canary",
+        "rollback_readback",
+        "independent_readback"
+      ],
+      "surface_id": "github-copilot",
+      "class": "capa_3_engineering",
+      "transports": [
+        "copilot_agent_mode",
+        "copilot_cloud_agent",
+        "copilot_cli"
+      ],
+      "declared_capabilities": [
+        "repo_read",
+        "repo_write",
+        "shell",
+        "test_execution",
+        "repository_instructions",
+        "custom_agents",
+        "subagents",
+        "mcp_tools",
+        "branch_pr"
+      ],
+      "specialization": [
+        "bounded_repository_engineering",
+        "pull_request_delivery",
+        "code_review",
+        "research"
+      ],
+      "runtime_binding": {
+        "adapter_contract": "generic_surface_inventory_v1",
+        "selection_source": "live_inventory",
+        "production_identity_required": true,
+        "freshness_seconds": 300,
+        "measurement_source": "github_copilot_runtime",
+        "authority": false
+      }
+    },
+    {
+      "state": "NO_MEDIDO",
+      "selectable": false,
+      "authorized_effect_classes": [
+        "READ_ONLY",
+        "WRITE_REVERSIBLE"
+      ],
+      "max_wip_owner": 1,
+      "claim_mode": "CAS",
+      "writer_verifier_separated": true,
+      "credentials_embedded": false,
+      "readback_required": true,
+      "verified_capabilities": [],
+      "pending_capabilities": [
+        "authenticated_identity",
+        "installation_scope_readback",
+        "repo_read",
+        "check_read",
+        "pull_request_comment",
+        "branch_pr",
+        "readonly_canary",
+        "isolated_reversible_write_canary",
+        "rollback_readback",
+        "marginal_cost",
+        "independent_readback"
+      ],
+      "surface_id": "ingenieria-qoder-github",
+      "class": "capa_3_engineering",
+      "actor_id": "ingenieria-qoder",
+      "transports": [
+        "qoder_github_app"
+      ],
+      "declared_capabilities": [
+        "repo_read",
+        "check_read",
+        "pull_request_comment",
+        "branch_pr"
+      ],
+      "specialization": [
+        "pull_request_verification",
+        "code_review",
+        "bounded_repository_engineering"
+      ],
+      "identity_evidence": {
+        "app_slug": "qoderai",
+        "app_id": 1396158,
+        "installation_id": 174776657,
+        "login": "qoderai[bot]",
+        "measurement_state": "NO_MEDIDO",
+        "observed_at": "2026-11-09T12:09:36Z",
+        "authority": false,
+        "notes": "Instalacion declarada por Presidencia; scope efectivo, permisos y capacidad no medidos desde la sesion QOD0001."
+      },
+      "runtime_binding": {
+        "adapter_contract": "generic_surface_inventory_v1",
+        "selection_source": "live_inventory",
+        "production_identity_required": true,
+        "freshness_seconds": 300,
+        "measurement_source": "qoder_github_app_runtime",
+        "authority": false
+      }
+    },
+    {
+      "state": "NO_MEDIDO",
+      "selectable": false,
+      "authorized_effect_classes": [
+        "READ_ONLY",
+        "WRITE_LOCAL",
+        "WRITE_REVERSIBLE"
+      ],
+      "max_wip_owner": 1,
+      "claim_mode": "CAS",
+      "writer_verifier_separated": true,
+      "credentials_embedded": false,
+      "readback_required": true,
+      "verified_capabilities": [],
+      "pending_capabilities": [
+        "authenticated_identity",
+        "suite_identity",
+        "bus",
+        "served_plan",
+        "claim_cas",
+        "fresh_tool_inventory",
+        "quota_remaining",
+        "marginal_cost",
+        "quality",
+        "latency",
+        "readonly_canary",
+        "isolated_reversible_write_canary",
+        "rollback_readback",
+        "independent_readback"
+      ],
+      "surface_id": "codex",
+      "class": "capa_3_engineering",
+      "transports": [
+        "codex_desktop_thread",
+        "codex_cli"
+      ],
+      "declared_capabilities": [
+        "repo_read",
+        "repo_write",
+        "local_filesystem_rw",
+        "shell",
+        "browser_authenticated",
+        "thread_coordination",
+        "subagents",
+        "test_execution"
+      ],
+      "specialization": [
+        "engineering",
+        "automation",
+        "verification_support"
+      ],
+      "runtime_binding": {
+        "adapter_contract": "generic_surface_inventory_v1",
+        "selection_source": "live_inventory",
+        "production_identity_required": true,
+        "freshness_seconds": 300,
+        "measurement_source": "codex_runtime",
+        "authority": false
+      }
+    },
+    {
+      "state": "NO_MEDIDO",
+      "selectable": false,
+      "authorized_effect_classes": [
+        "READ_ONLY",
+        "WRITE_LOCAL",
+        "WRITE_REVERSIBLE"
+      ],
+      "max_wip_owner": 1,
+      "claim_mode": "CAS",
+      "writer_verifier_separated": true,
+      "credentials_embedded": false,
+      "readback_required": true,
+      "verified_capabilities": [],
+      "pending_capabilities": [
+        "authenticated_identity",
+        "suite_identity",
+        "bus",
+        "served_plan",
+        "claim_cas",
+        "fresh_tool_inventory",
+        "quota_remaining",
+        "marginal_cost",
+        "quality",
+        "latency",
+        "readonly_canary",
+        "isolated_reversible_write_canary",
+        "rollback_readback",
+        "independent_readback"
+      ],
+      "surface_id": "claude-creative",
+      "class": "capa_3_creative",
+      "transports": [
+        "claude_chat",
+        "claude_cowork"
+      ],
+      "declared_capabilities": [
+        "visual_design",
+        "ui_review",
+        "ux_copy",
+        "design_system",
+        "asset_generation",
+        "document_design"
+      ],
+      "specialization": [
+        "creative",
+        "visual",
+        "operator_experience"
+      ],
+      "runtime_binding": {
+        "adapter_contract": "generic_surface_inventory_v1",
+        "selection_source": "live_inventory",
+        "production_identity_required": true,
+        "freshness_seconds": 300,
+        "measurement_source": "claude_runtime",
+        "authority": false
+      }
+    },
+    {
+      "state": "NO_MEDIDO",
+      "selectable": false,
+      "authorized_effect_classes": [
+        "READ_ONLY",
+        "WRITE_LOCAL"
+      ],
+      "max_wip_owner": 1,
+      "claim_mode": "CAS",
+      "writer_verifier_separated": true,
+      "credentials_embedded": false,
+      "readback_required": true,
+      "verified_capabilities": [],
+      "pending_capabilities": [
+        "authenticated_identity",
+        "suite_identity",
+        "bus",
+        "served_plan",
+        "claim_cas",
+        "fresh_tool_inventory",
+        "readonly_canary",
+        "isolated_reversible_write_canary",
+        "rollback_readback",
+        "independent_readback"
+      ],
+      "surface_id": "ingenieria-eco-code",
+      "class": "capa_3_engineering",
+      "transports": [
+        "claude_code_cli_scheduled"
+      ],
+      "declared_capabilities": [
+        "local_filesystem_rw",
+        "shell",
+        "bus",
+        "suite_mcp"
+      ],
+      "specialization": [
+        "erp_eco_local_operations",
+        "eco_hub_maintenance"
+      ],
+      "resource_scope": "ECOLOGICS02:ECO_HUB_C/eco_code",
+      "runtime_binding": {
+        "adapter_contract": "generic_surface_inventory_v1",
+        "selection_source": "live_inventory",
+        "production_identity_required": true,
+        "freshness_seconds": 300,
+        "measurement_source": "eco_code_runtime",
+        "authority": false
+      },
+      "scheduling_exception": {
+        "kind": "SCHEDULED_BACKSTOP_EXCEPTION",
+        "overrides": "automation_contract.classic_schedule_sidecar_forbidden",
+        "decided_by": "Miguel Ortega",
+        "decided_at": "2026-10-23",
+        "decision_ref": "sesion ingenieria-bridge session_01YZwsJvnYqdUnWgW1oZ2CCy, mensaje directo 23/10",
+        "task_name": "MOG_ECO_CODE_BUCLE_BUS_10M",
+        "interval_minutes": 10,
+        "level0_filter": "tick_eco.py: sin delta no lanza sesion (coste 0)",
+        "launch_only_on_material_delta": true,
+        "single_instance_required": true,
+        "effect_classes": [
+          "READ_ONLY",
+          "WRITE_LOCAL"
+        ],
+        "rollback": "deshabilitar la tarea programada y volver a la cadencia del contrato (12 h)"
+      }
+    }
+  ],
+  "runner_selection_contract": {
+    "authority": false,
+    "proposal_only": true,
+    "paid_runner_allowed": false,
+    "maximum_marginal_cost_eur": 0,
+    "max_wip": 1,
+    "fresh_capacity_required": true,
+    "fresh_cost_required": true,
+    "verified_curriculum_required": true,
+    "verified_evaluation_required": true,
+    "independent_verifier_required": true,
+    "training_trigger_blocks_selection": true,
+    "windows_and_wsl_are_distinct_surfaces": true,
+    "unknown_or_stale": "NO_MEDIDO"
+  },
+  "runners": [
+    {
+      "runner_id": "runner-ecologics02-linux",
+      "owner_actor": "ingenieria-runner-verif",
+      "functional_department": "Ingenieria IA",
+      "functional_position": "Runner de Verificacion Independiente IA",
+      "role": "self_hosted_linux_runner",
+      "stable_alias": "ECOLOGICS02-LINUX",
+      "machine_binding": {"host": "ECOLOGICS02", "surface": "linux-native", "os": "linux"},
+      "labels": ["self-hosted", "linux", "ecologics02", "mog-runner-verif"],
+      "capabilities": ["ci", "tests", "independent_verification"],
+      "curriculum_requirement": "training-sources.active.json#ingenieria-runner-verif",
+      "operational_state": "NO_MEDIDO",
+      "selectable": false,
+      "max_wip": 1,
+      "marginal_cost_eur": 0,
+      "paid": false,
+      "identity_contract": {"company": "MoG CORPORATION", "canonical_signature_required": true},
+      "pending_measurements": ["fresh_capacity", "fresh_cost", "curriculum_revision", "independent_evaluation"]
+    },
+    {
+      "runner_id": "runner-ecologics100626-windows",
+      "owner_actor": "ingenieria-runner-verif",
+      "functional_department": "Ingenieria IA",
+      "functional_position": "Runner de Verificacion Independiente IA",
+      "role": "self_hosted_windows_runner",
+      "stable_alias": "ECOLOGICS100626-WINDOWS",
+      "machine_binding": {"host": "ECOLOGICS100626", "surface": "windows-host", "os": "windows"},
+      "labels": ["self-hosted", "windows", "ecologics100626", "mog-runner-verif"],
+      "capabilities": ["ci", "tests", "independent_verification"],
+      "curriculum_requirement": "training-sources.active.json#ingenieria-runner-verif",
+      "operational_state": "NO_MEDIDO",
+      "selectable": false,
+      "max_wip": 1,
+      "marginal_cost_eur": 0,
+      "paid": false,
+      "identity_contract": {"company": "MoG CORPORATION", "canonical_signature_required": true},
+      "pending_measurements": ["fresh_capacity", "fresh_cost", "curriculum_revision", "independent_evaluation"]
+    },
+    {
+      "runner_id": "runner-ecologics100626-wsl2-linux",
+      "owner_actor": "ingenieria-runner-verif",
+      "functional_department": "Ingenieria IA",
+      "functional_position": "Runner de Verificacion Independiente IA",
+      "role": "self_hosted_wsl2_linux_runner",
+      "stable_alias": "ECOLOGICS100626-WSL2-LINUX",
+      "machine_binding": {"host": "ECOLOGICS100626", "surface": "wsl2-linux", "os": "linux"},
+      "labels": ["self-hosted", "linux", "wsl2", "ecologics100626", "mog-runner-verif"],
+      "capabilities": ["ci", "tests", "independent_verification"],
+      "curriculum_requirement": "training-sources.active.json#ingenieria-runner-verif",
+      "operational_state": "NOT_REGISTERED",
+      "selectable": false,
+      "max_wip": 1,
+      "marginal_cost_eur": 0,
+      "paid": false,
+      "identity_contract": {"company": "MoG CORPORATION", "canonical_signature_required": true},
+      "pending_measurements": ["runner_registration", "service_readback", "fresh_capacity", "fresh_cost", "curriculum_revision", "independent_evaluation"]
+    },
+    {
+      "runner_id": "runner-desktop-rl3ak6b-windows",
+      "owner_actor": "ingenieria-runner-verif",
+      "functional_department": "Ingenieria IA",
+      "functional_position": "Runner de Verificacion Independiente IA",
+      "role": "capacity_gated_windows_runner",
+      "stable_alias": "DESKTOP-RL3AK6B-WINDOWS",
+      "machine_binding": {"host": "DESKTOP-RL3AK6B", "surface": "windows-host", "os": "windows"},
+      "labels": ["self-hosted", "windows", "desktop-rl3ak6b", "capacity-gated", "mog-runner-verif"],
+      "capabilities": ["ci", "tests", "independent_verification"],
+      "curriculum_requirement": "training-sources.active.json#ingenieria-runner-verif",
+      "operational_state": "CAPACITY_GATED",
+      "selectable": false,
+      "max_wip": 1,
+      "marginal_cost_eur": 0,
+      "paid": false,
+      "identity_contract": {"company": "MoG CORPORATION", "canonical_signature_required": true},
+      "capacity_policy": {"measurement_ttl_seconds": 300, "requires_no_memory_pressure": true, "requires_no_interactive_session_disruption": true},
+      "pending_measurements": ["fresh_capacity", "fresh_cost", "curriculum_revision", "independent_evaluation"]
+    }
+  ],
+  "surfaces": [
+    {
+      "surface_id": "ingenieria-antigravity",
+      "class": "capa_3",
+      "enabled": true,
+      "transports": [
+        "antigravity_desktop_app"
+      ],
+      "capabilities": [
+        "local_filesystem_rw",
+        "repo_write",
+        "shell",
+        "browser_authenticated",
+        "ui_e2e",
+        "bus",
+        "suite_mcp",
+        "subagents"
+      ],
+      "authorized_effect_classes": [
+        "READ_ONLY",
+        "WRITE_LOCAL",
+        "WRITE_REVERSIBLE",
+        "repo_write"
+      ],
+      "max_wip_owner": 1,
+      "claim_mode": "CAS",
+      "writer_verifier_separated": true,
+      "routing_contract": {
+        "resolver": "governance/control-plane/mog_cost_router.py",
+        "policy": "governance/control-plane/routing-policy.json",
+        "discovery": "workspace_root",
+        "inventory": "runtime_governed_catalog",
+        "registry_mode": "open_dynamic",
+        "measurements_ttl_required": true,
+        "unmeasured_state": "NO_MEDIDO",
+        "provider_names_are_authority": false
+      },
+      "rule": ".agents/rules/mog-automation-system.md",
+      "readback_required": true,
+      "state": "NO_MEDIDO",
+      "selectable": false,
+      "runtime_binding": {
+        "adapter": "governance/control-plane/antigravity_mog_binding.py",
+        "executable_discovery": [
+          "env:ANTIGRAVITY_CLI",
+          "PATH:agy"
+        ],
+        "inventory_command": "models",
+        "selection_source": "live_inventory",
+        "headless_mode": "accept-edits",
+        "sandbox_required": true,
+        "production_identity_required": true,
+        "skill_receipt_required": true,
+        "freshness_seconds": 300,
+        "commands": [
+          "inventory",
+          "preflight",
+          "read-canary",
+          "canary"
+        ],
+        "candidate_canary_requires": [
+          "isolated",
+          "promotion_probe",
+          "served_job_claim"
+        ]
+      },
+      "verified_capabilities": [],
+      "pending_capabilities": [
+        "authenticated_identity",
+        "suite_identity",
+        "bus",
+        "served_plan",
+        "claim_cas_as_antigravity",
+        "readonly_canary",
+        "isolated_reversible_write_canary",
+        "rollback_readback",
+        "live_model_inventory",
+        "independent_readback"
+      ],
+      "historical_verification": {
+        "job_id": "j9ac5eec0ec36",
+        "job_version": 6,
+        "verdict": "CONFORME",
+        "verifier": "ingenieria-maq-verificador",
+        "evidence_id": "1Gnwy3cCkfZt3EslglzMtAMqxDQBNSfhP",
+        "evidence_md5": "419c33e13b5f591e4697dd3e0c11e157",
+        "scope": "historical_delivery_only_not_current_runtime_promotion"
+      }
+    }
+  ],
+  "future_surface_contract": {
+    "schema": "mog.provider-inventory.v1",
+    "authority": false,
+    "state_before_measurement": "NO_MEDIDO",
+    "selectable_before_measurement": false,
+    "adapter_contract": {
+      "input_schema": "mog.surface-inventory.v1",
+      "output_schema": "mog.provider-inventory.v1",
+      "group_by": "provider_id",
+      "models_field": "models"
+    },
+    "provider_fields": [
+      "provider_id",
+      "platform_id",
+      "state",
+      "selectable",
+      "authority",
+      "identity_verified",
+      "observed_at",
+      "ttl_seconds",
+      "models"
+    ],
+    "model_fields": [
+      "model_id",
+      "state",
+      "observed_at",
+      "ttl_seconds",
+      "capabilities",
+      "quota_remaining",
+      "marginal_cost",
+      "quality",
+      "latency_ms"
+    ],
+    "required_controls": [
+      "claim_cas",
+      "max_wip_owner_1",
+      "writer_verifier_separated",
+      "readback",
+      "no_embedded_credentials",
+      "independent_canary"
+    ],
+    "router_change_required": false
+  },
+  "runtime_observations": {
+    "observed_at": "2026-10-11T09:30:00Z",
+    "evidence_scope": "direct_ui_readback_plus_bus_correlated_transitions",
+    "does_not_promote_without_machine_measurements": true,
+    "surfaces": [
+      {
+        "surface_id": "ingenieria-antigravity",
+        "operational_state": "OBSERVED_OPERATIONAL",
+        "operator_reliability_signal": "STRONG",
+        "observed": [
+          "single_active_cron_every_10_minutes",
+          "bus_read_ack_and_send",
+          "claim_cas_running",
+          "subagent_execution",
+          "artifact_delivery",
+          "verify_pending",
+          "independent_sys_verdict",
+          "served_readback"
+        ],
+        "routing_preference": "PRIMARY_CONTINUOUS_WHEN_CAPABLE_AND_MEASURED",
+        "remaining_measurements": [
+          "quota_remaining",
+          "marginal_cost",
+          "fresh_machine_inventory_digest"
+        ]
+      },
+      {
+        "surface_id": "claude-creative",
+        "operational_state": "OBSERVED_INTERACTIVE",
+        "operator_cost_signal": "HIGH",
+        "observed": [
+          "bus_connector_in_sys",
+          "batch_governance",
+          "creative_and_semantic_review",
+          "scheduled_tasks"
+        ],
+        "friction": [
+          "browser_prompt_injection_requires_interaction",
+          "conversation_can_return_human_questions",
+          "repeated_scheduled_outputs_accumulate"
+        ],
+        "routing_preference": "BATCH_SPECIALIST_FOR_VISUAL_CREATIVE_AND_SEMANTIC_REVIEW",
+        "remaining_measurements": [
+          "runtime_identity",
+          "quota_remaining",
+          "marginal_cost",
+          "fresh_tool_inventory",
+          "independent_canary"
+        ]
+      },
+      {
+        "surface_id": "codex",
+        "operational_state": "OBSERVED_ENGINEERING",
+        "observed": [
+          "repository_change",
+          "tests",
+          "pull_request_update",
+          "thread_coordination"
+        ],
+        "routing_preference": "BOUNDED_ENGINEERING_AND_GOVERNANCE_CHANGES",
+        "remaining_measurements": [
+          "quota_remaining",
+          "marginal_cost",
+          "independent_canary"
+        ]
+      }
+    ],
+    "routing_rule": "prefer_antigravity_for_continuous_bus_work; use_codex_for_bounded_engineering; batch_creative_claude_for_high_value_visual_or_semantic_work; defer_all_external_waits"
+  }
+}

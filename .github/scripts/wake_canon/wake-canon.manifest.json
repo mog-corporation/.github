@@ -1,0 +1,28 @@
+{
+  "schema": "mog.wake_canon_local.manifest.v1",
+  "source_repo": "mog-corporation/mog-universe",
+  "source_commit": "e3c0852cdba24f6d3c7781eba5475d819a31277b",
+  "source_pin_equivalente": "f7b0c69a12fcaf5a24c3b011c3eadbd0d6195c84",
+  "files": {
+    "pr_wake_governance.py": {
+      "bytes": 20316,
+      "sha256": "e8cfa763fbc98680e1016106a9c6e0ce66ed5981729bf9903bf44d95e8053733"
+    },
+    "receptor_wake_gobernado.py": {
+      "bytes": 12363,
+      "sha256": "e3f496ce88c2ce3998e02bc56be3698b4aa99ad551eb73dacc2700eddf99205c"
+    },
+    "identidades_wake.py": {
+      "bytes": 4199,
+      "sha256": "e75e5287144cd00170c066c697870a4e1d5c1838e1662c829e5ada79ef11195f"
+    },
+    "sede_wake.py": {
+      "bytes": 15877,
+      "sha256": "212d1728c827ae50cc404a1c6b228c567f879dff69cedf86b4986da244d318b4"
+    },
+    "execution-surfaces.active.json": {
+      "bytes": 28152,
+      "sha256": "196f234eabc5db98cebfaf189ac5d9ef1eb5a9d7252fb995d1070307692cc7d2"
+    }
+  }
+}
