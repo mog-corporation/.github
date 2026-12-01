@@ -1,0 +1,36 @@
+name: wake-canon-local-bank
+
+on:
+  pull_request:
+    paths:
+      - .github/scripts/wake_canon/**
+      - .github/workflows/pr-wake-por-evento-mog.yml
+      - .github/workflows/wake-receptor-mog.yml
+      - .github/workflows/wake-canon-local-bank.yml
+  push:
+    branches: [main]
+    paths:
+      - .github/scripts/wake_canon/**
+      - .github/workflows/pr-wake-por-evento-mog.yml
+      - .github/workflows/wake-receptor-mog.yml
+      - .github/workflows/wake-canon-local-bank.yml
+
+permissions:
+  contents: read
+
+jobs:
+  bank:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: '3.12'
+      - name: Run local wake_canon ROJO/VERDE bank (6/6)
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python -I -B .github/scripts/wake_canon/banco_wake_canon_local.py
