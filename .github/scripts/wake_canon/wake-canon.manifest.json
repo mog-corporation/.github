@@ -1,24 +1,23 @@
 {
   "schema": "mog.wake_canon_local.manifest.v1",
   "source_repo": "mog-corporation/mog-universe",
-  "source_commit": "e3c0852cdba24f6d3c7781eba5475d819a31277b",
-  "source_pin_equivalente": "f7b0c69a12fcaf5a24c3b011c3eadbd0d6195c84",
+  "source_commit": "34ea02cd43616e028950884a8f4a19d8a3e145c7",
   "files": {
     "pr_wake_governance.py": {
       "bytes": 20316,
       "sha256": "e8cfa763fbc98680e1016106a9c6e0ce66ed5981729bf9903bf44d95e8053733"
     },
     "receptor_wake_gobernado.py": {
-      "bytes": 12363,
-      "sha256": "e3f496ce88c2ce3998e02bc56be3698b4aa99ad551eb73dacc2700eddf99205c"
+      "bytes": 12813,
+      "sha256": "61ae171c4464e0e58dcc0bdae681149700e31c93abd29995369379a48b8a34c3"
     },
     "identidades_wake.py": {
       "bytes": 4199,
       "sha256": "e75e5287144cd00170c066c697870a4e1d5c1838e1662c829e5ada79ef11195f"
     },
     "sede_wake.py": {
-      "bytes": 15877,
-      "sha256": "212d1728c827ae50cc404a1c6b228c567f879dff69cedf86b4986da244d318b4"
+      "bytes": 16735,
+      "sha256": "eed9a82945ecc20842601f78ef6fff7e9c8ad5da8e533901c2d553adfb4d3a86"
     },
     "execution-surfaces.active.json": {
       "bytes": 28152,

@@ -62,8 +62,11 @@ def _decodifica_oem(datos: bytes | None) -> str:
 
 
 def _ejecuta_windows(argumentos: list[str], *, entorno=None) -> str:
-    resultado = subprocess.run(argumentos, capture_output=True, check=False, env=entorno,
-                               timeout=TIMEOUT_ACL_SEGUNDOS)
+    try:
+        resultado = subprocess.run(argumentos, capture_output=True, check=False, env=entorno,
+                                   timeout=TIMEOUT_ACL_SEGUNDOS)
+    except subprocess.TimeoutExpired as error:
+        raise OSError("ACL_NO_VERIFICADA: tiempo agotado en %s" % argumentos[0]) from error
     if resultado.returncode != 0:
         raise OSError("ACL_NO_APLICADA: %s devolvio %d" %
                       (argumentos[0], resultado.returncode))
@@ -189,8 +192,8 @@ def escribe_privado(ruta, datos: bytes) -> None:
     directorio = os.path.dirname(os.path.abspath(ruta)) or "."
     descriptor, temporal = tempfile.mkstemp(dir=directorio, prefix=".mog-ledger-")
     try:
-        _restringe_privado(temporal, descriptor)
         with os.fdopen(descriptor, "wb") as fichero:
+            _restringe_privado(temporal, fichero.fileno())
             fichero.write(datos)
             fichero.flush()
             os.fsync(fichero.fileno())
@@ -273,6 +276,21 @@ def config_entrega() -> tuple[dict | None, str]:
     return None, "ENTREGA_NO_DEFINIDA"
 
 
+def _publica_asiento_local(ruta: str, datos: bytes) -> None:
+    """Publica el asiento completo por creación exclusiva en el mismo directorio."""
+    _exige_contrato_privado()
+    descriptor, temporal = tempfile.mkstemp(dir=os.path.dirname(ruta), prefix=".mog-asiento-")
+    try:
+        with os.fdopen(descriptor, "wb") as fichero:
+            _restringe_privado(temporal, fichero.fileno())
+            fichero.write(datos)
+            fichero.flush()
+            os.fsync(fichero.fileno())
+        os.link(temporal, ruta)
+    finally:
+        _retira_temporal(temporal)
+
+
 def consumir(repo: str, number: int, head12: str, cfg: dict | None = None
              ) -> tuple[str, dict]:
     """Consume la clave PR+HEAD ANTES de emitir. CONSUMIDA solo la gana un pase."""
@@ -286,17 +304,20 @@ def consumir(repo: str, number: int, head12: str, cfg: dict | None = None
     ref = ref_sede(number, head12)
     if cfg["modo"] == "archivo":
         ruta = os.path.join(cfg["dir"], "pr-%d-%s.seat" % (int(number), head12))
+        datos = json.dumps({"clave": clave_sede(repo, number, head12),
+                            "head": head12}).encode("utf-8")
         try:
-            descriptor = abre_privado(ruta, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+            _publica_asiento_local(ruta, datos)
         except FileExistsError:
-            return "YA_CONSUMIDA", {"sede_ref": ruta}
+            try:
+                completo = os.lstat(ruta).st_size == len(datos)
+            except OSError:
+                completo = False
+            if completo:
+                return "YA_CONSUMIDA", {"sede_ref": ruta}
+            return "NO_CONSUMIBLE", {"cause": "SEDE_NO_CONSUMIBLE", "sede_ref": ruta}
         except OSError:
             return "NO_CONSUMIBLE", {"cause": "SEDE_NO_CONSUMIBLE", "sede_ref": ruta}
-        try:
-            escribe_todo(descriptor, json.dumps({"clave": clave_sede(repo, number, head12),
-                                                 "head": head12}).encode("utf-8"))
-        finally:
-            os.close(descriptor)
         return "CONSUMIDA", {"sede_ref": ruta}
     estado, cuerpo, truncado = transporte_http(
         "POST", cfg["api"] + "/repos/%s/git/refs" % repo,

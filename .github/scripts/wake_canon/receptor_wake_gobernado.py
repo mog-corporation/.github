@@ -118,7 +118,7 @@ def evaluar(evento, repo: str, trusted: str, actor_slug: str, vehicle_root: str,
         return 2, recibo("NO_MEDIDO", "PAYLOAD_SIN_CAPA_WAKE", claves=sorted(payload))
     payload = contrato
     if payload.get("schema") != ESQUEMA:
-        return 1, recibo("REJECTED", "SCHEMA_NO_SOPORTADO", schema=str(payload.get("schema") or ""))
+        return 1, recibo("REJECTED", "SCHEMA_NO_SOPORTADO", payload_schema=str(payload.get("schema") or ""))
     if payload.get("request") != "WAKE":
         return 1, recibo("REJECTED", "REQUEST_NO_WAKE", request=str(payload.get("request") or ""))
     faltan = [k for k in REQUERIDOS if not str(payload.get(k) or "").strip()]
@@ -191,9 +191,19 @@ def evaluar(evento, repo: str, trusted: str, actor_slug: str, vehicle_root: str,
     if contrato is None:
         return 1, recibo("DESPERTADO_SIN_CONTRATO", "TICK_SIN_CONTRATO", stdout=_cola(salida),
                          **detalle, **comun)
-    filtro = contrato.get("filtro_coste_nivel_0") or {}
-    tick_medido = dict(detalle, schema=contrato.get("schema"),
-                       vehiculo_integro=contrato.get("vehiculo_integro"),
+    salud = contrato.get("vehiculo_integro")
+    detalle["tick_schema"] = contrato["schema"]
+    if not isinstance(salud, bool):
+        return 2, recibo("NO_MEDIDO", "TICK_SALUD_NO_MEDIDA", **detalle, **comun)
+    if not salud:
+        return 1, recibo("VEHICULO_ROTO", "TICK_VEHICULO_NO_INTEGRO",
+                         vehiculo_integro=False, **detalle, **comun)
+    filtro = contrato.get("filtro_coste_nivel_0")
+    if filtro is None:
+        filtro = {}
+    if not isinstance(filtro, dict):
+        return 2, recibo("NO_MEDIDO", "TICK_FILTRO_INVALIDO", **detalle, **comun)
+    tick_medido = dict(detalle, vehiculo_integro=True,
                        has_delta=filtro.get("has_delta"),
                        action_required=filtro.get("action_required"))
     if state_file:
