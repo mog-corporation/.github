@@ -46,7 +46,7 @@ REPOS_ESPERADOS = [
     "mog-corporation/mog-control-plane",
     "mog-corporation/mogbot-personal-skills",
     "mog-corporation/mogautomation-arch",
-    "mog-corporation/mog-containers-m1",
+    "mog-corporation/mog-containers",
     "mog-corporation/mog-suite",
 ]
 

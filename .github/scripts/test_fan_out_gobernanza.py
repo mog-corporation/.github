@@ -213,7 +213,7 @@ class Herencia(unittest.TestCase):
     def test_los_destinos_son_exactamente_los_siete_del_encargo(self):
         self.assertEqual(sorted(self.reg["repos"]), sorted([
             "mog-corporation/mog-control-plane",
-            "mog-corporation/mog-containers-m1",
+            "mog-corporation/mog-containers",
             "mog-corporation/mog-suite",
             "mog-corporation/mogbot-personal-skills",
             "mog-corporation/mogautomation-arch",

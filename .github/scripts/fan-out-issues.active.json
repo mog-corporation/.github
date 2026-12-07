@@ -21,7 +21,7 @@
  ],
  "repos": [
   "mog-corporation/mog-control-plane",
-  "mog-corporation/mog-containers-m1",
+  "mog-corporation/mog-containers",
   "mog-corporation/mog-suite",
   "mog-corporation/mogbot-personal-skills",
   "mog-corporation/mogautomation-arch",

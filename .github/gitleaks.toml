@@ -8,7 +8,7 @@ title = "MoG gate-min"
 useDefault = true
 
 [[allowlists]]
-description = "Identificadores publicos, no secretos (medidos en historia de mog-containers-m1)"
+description = "Identificadores publicos, no secretos (medidos en historia de mog-containers)"
 regexTarget = "match"
 regexes = [
   # Proyecto GCP del bolsillo gcp_vertex_ai (id publico, aparece en URLs y consolas).

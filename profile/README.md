@@ -65,7 +65,7 @@
 | `mog-corporation/mog-universe` | Privado | Fuente canónica de reglas, `CODIGO_CANON`, skills MoG, padrón y gobernanza federada |
 | `mog-corporation/mog-suite` | Privado | Frente de **13 APPS** y **5 Sedes de Superadmin** bajo «El Norte» y contrato AX (`window.__MOG_AX__`) |
 | `mog-corporation/mog-control-plane` | Privado | Plano de control cloud (`mog-control-plane`), Gateway de herramientas y enrutamiento autenticado |
-| `mog-corporation/mog-containers-m1` | Privado | Contenedores operativos simétricos para estaciones agénticas sin credenciales en repositorio |
+| `mog-corporation/mog-containers` | Privado | Contenedores operativos simétricos para estaciones agénticas sin credenciales en repositorio |
 | `mog-corporation/mog-federation` | Privado | Capa federativa por empresa, departamento y cargo proyectada desde el padrón canónico |
 | `mog-corporation/mog-data-engine` | Privado | Motor de datos gobernado, trazabilidad, cuadre e ingesta determinista |
 | `mog-corporation/mogautomation-arch` | Privado | Motores de mantenimiento multi-repositorio, costemetría Nivel 0 (`0,00 €`) y auto-merge por gates |
