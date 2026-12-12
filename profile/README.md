@@ -48,7 +48,7 @@
 
 | Glifo | Cuenta / Organización | Grupo de Credencial | Rol Institucional |
 |---|---|---|---|
-| 🔸 | [`mog-corporation`](https://github.com/mog-corporation) | Organización Rectora | Sede oficial de los repositorios gobernados, reglas y Suite operativa (`3/3` seats Team) |
+| 🔸 | [`mog-corporation`](https://github.com/mog-corporation) | Organización Rectora | Sede oficial de los repositorios gobernados, reglas y Suite operativa |
 | 🔶 | [`@mortega-spec`](https://github.com/mortega-spec) | `mog-ceo-eco` | Presidencia, Arquitectura Rectora (`MoG CEo & ARQ`) y Federación del Holding |
 | 🪐 | [`@mortega-tech`](https://github.com/mortega-tech) | `mortega-tech` | **Marca Personal Tech, 🪐 Galaxia MoG e I+D+i Pública** (Fase 1 a `0,00 €` · `triage` en `.github`) |
 | ⚙️ | [`@Ingeteyco`](https://github.com/Ingeteyco) | `02-ingeteyco` | Identidad corporativa de **02 - Ingeteyco S.L.** (Ingeniería Industrial, PCI y Telegestión PLC) |
@@ -57,7 +57,9 @@
 
 ---
 
-## Ecosistema de Repositorios Gobernados (`9/9` en `mog-corporation`)
+## Ecosistema de repositorios gobernados
+
+Inventario al 12 de diciembre de 2026: 12 repositorios activos (11 privados y uno público). La tabla recoge los repositorios de referencia; el [listado de la organización](https://github.com/orgs/mog-corporation/repositories) muestra el inventario visible según los permisos de cada cuenta.
 
 | Repositorio | Visibilidad | Misión en **MoG CORPORATION** |
 |---|---|---|
