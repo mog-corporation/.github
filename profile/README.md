@@ -50,7 +50,7 @@
 |---|---|---|---|
 | 🔸 | [`mog-corporation`](https://github.com/mog-corporation) | Organización Rectora | Sede oficial de los repositorios gobernados, reglas y Suite operativa |
 | 🔶 | [`@mortega-spec`](https://github.com/mortega-spec) | `mog-ceo-eco` | Presidencia, Arquitectura Rectora (`MoG CEo & ARQ`) y Federación del Holding |
-| 🪐 | [`@mortega-tech`](https://github.com/mortega-tech) | `mortega-tech` | **Marca Personal Tech, 🪐 Galaxia MoG e I+D+i Pública** (Fase 1 a `0,00 €` · `triage` en `.github`) |
+| 🪐 | [`@mortega-tech`](https://github.com/mortega-tech) | `mortega-tech` | **Marca Personal Tech, 🪐 Galaxia MoG e I+D+i Pública** |
 | ⚙️ | [`@Ingeteyco`](https://github.com/Ingeteyco) | `02-ingeteyco` | Identidad corporativa de **02 - Ingeteyco S.L.** (Ingeniería Industrial, PCI y Telegestión PLC) |
 | 🔸 | [`@mogautomation-arch`](https://github.com/mogautomation-arch) | `mog-automation` | Ingeniería, escritura técnica (`WIP=1`), sincronización CI y orquestación MESA |
 | 🔸 | [`@mog-verificador`](https://github.com/mog-verificador) | `mog-verificador` | Verificación Independiente en solo lectura sobre `HEAD` exacto (`writer != verifier`) |
