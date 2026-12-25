@@ -82,7 +82,24 @@
 - **Misión:** Programación y auditoría IEC 61131-3 ST, PLCopen XML anti-XXE, WebVisu ISA-101 y salvaguarda %MX79.0 bPhysical_HOLD con 0 acceso a PLC físico.
 - **Actores del padrón:** `programador-maquina-codesys`
 
-## 3. Gobernanza Declarativa de `GitHub Projects V2` y `GitHub Discussions`
+## 3. 🥷🏻 Equipos Tácticos, Hordas MoG, Arquetipos Operativos y Especialistas (`mog.session-archetypes.v1`)
+
+### `7` Arquetipos Operativos GRAFCET (`E0..E5`)
+| Arquetipo | Glifo | Nombre | Etapa GRAFCET | Tier | Función |
+|---|---|---|---|---|---|
+{arch_rows}
+
+### `9` Especialistas de la Galaxia MoG
+| Especialista | Glifo | Nombre | Capacidades |
+|---|---|---|---|
+{esp_rows}
+
+### `5` Escuadrones Tácticos Multi-Plataforma
+| Escuadrón | Composición | Carril |
+|---|---|---|
+{squad_rows}
+
+## 4. Gobernanza Declarativa de `GitHub Projects V2` y `GitHub Discussions`
 - **Projects V2 (`mog.github-projects-governance.v1` `v1.6.0`):** `4` estados, `21` campos obligatorios, `8` vistas canónicas y reconciliador idempotente con CAS, rollback y readback.
 - **Discussions (`mog.github-discussions-routing.v1`):** `6` categorías canónicas (`ideas`, `q-a`, `general`, `announcements`, `polls`, `show-and-tell`), marcador idempotente y readback completo.
 - **Higiene de seguridad:** ningún fichero público incluye secretos, IPs LAN, rutas locales ni correos internos.
