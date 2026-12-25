@@ -87,17 +87,35 @@
 ### `7` Arquetipos Operativos GRAFCET (`E0..E5`)
 | Arquetipo | Glifo | Nombre | Etapa GRAFCET | Tier | Función |
 |---|---|---|---|---|---|
-{arch_rows}
+| `WORKER` | 👷🏼‍♂️ | Worker Estándar | `E3_EJECUCION_TRABAJO` | `flash` | Ejecución de tareas estándar, pruebas unitarias y parches locales. |
+| `HARD_WORKER` | 🏋🏻‍♂️ | Hard Worker de Código y Mutantes | `E3_EJECUCION_TRABAJO` | `pro` | Refactors profundos, campañas de mutantes y bancos complejos. |
+| `RUNNER` | 🏃🏻➡️ | Runner de Integración y CI/CD | `E3_EJECUCION_TRABAJO` | `flash_lite` | Pipelines self-hosted Nivel 0 (0,00 EUR) y suites deterministas. |
+| `WATCHDOG_SECURITY` | 🐕🛡️ | WatchDoG Security MoG | `E4_VERIFICACION_INDEPENDIENTE` | `flash` | Centinela RO de seguridad, gitleaks, permisos y hallazgos. |
+| `TACTICAL_HORDE` | 🥷🏻 | Equipo Táctico y Hordas MoG | `E4_VERIFICACION_INDEPENDIENTE` | `pro` | Despliegues concurrentes de revisión, censo multi-repo y validación cruzada. |
+| `MOGBOT` | 🦾🤖 | MoGbot Autónomo | `E2_LANZAMIENTO_SESION` | `inherit` | Agentes institucionales con conectores nativos y rol en padrón. |
+| `DAEMOG` | 🧞‍♂️ | DaeMoG en Background | `E0_REPOSO_OPERATIVO` | `flash_lite` | Demonios persistentes, listeners de eventos y vigías de bus. |
 
 ### `9` Especialistas de la Galaxia MoG
 | Especialista | Glifo | Nombre | Capacidades |
 |---|---|---|---|
-{esp_rows}
+| `CREATIVO` | 👨🏼🎨 | Creativo y Diseño | `FRONTEND, UI_UX, BRANDING, DESIGN_SYSTEMS` |
+| `INCIDENCIAS_SRE` | 👨🏻🚒 | Bombero de Incidencias y SRE | `INCIDENT_RESPONSE, SRE_RESILIENCE, FAIL_CLOSED_RECOVERY` |
+| `AUDITOR_FORENSE` | 🕵🏼‍♀️ | Auditor Forense y Victory Audit | `FORENSIC_AUDIT, VICTORY_AUDIT, ANTI_TAMPER` |
+| `EXPLORADOR_RDI` | 👨🏻🚀 | Astronauta I+D+i y SOTA Radar | `SOTA_RADAR, SURVEY, R_D_I, PROTOTYPING` |
+| `ARQUITECTO_DOCTRINA` | 🧙🏼‍♂️ | Mago Arquitecto y Doctrina | `ARCHITECTURE, GOVERNANCE, DOCTRINE, SCHEMAS` |
+| `ASISTENTE_GENIE` | 🧞‍♀️ | Genie Asistencial y Coordinación | `ASSISTANCE, COORDINATION, CONTEXT_CAPSULE` |
+| `CIENTIFICO_TESTS` | 🧑🏼🔬 | Científico de Bancos y Mutantes | `TEST_ENGINEERING, MUTATION_BENCH, ORACLES` |
+| `HARD_CODER` | 👩🏽💻 | Hard Coder / Core Engineer | `CODE_GENERATION, CORE_ALGORITHMS, CLI_TOOLS` |
+| `FORMADOR_ACADEMIA` | 👨🏽🏫 | Formador de Academia MoG | `CURRICULUM_TRAINING, LESSON_AUTOMEJORA, BRIEFING` |
 
 ### `5` Escuadrones Tácticos Multi-Plataforma
 | Escuadrón | Composición | Carril |
 |---|---|---|
-{squad_rows}
+| `ESCUADRON_1` | Codex Técnico + Claude Ingeniería y PRs | `copilot_0x / escritura PR` |
+| `ESCUADRON_2` | Codex Arquitecto + SYS Claude y Cloud | `arquitectura / gobernanza` |
+| `ESCUADRON_3` | Codex Creativo + El Norte y E2E | `antigravity_gemini / WCAG 2.2 AA` |
+| `ESCUADRON_4` | Codex Patrimonial + Clautes y Verificación | `writer != verifier RO` |
+| `ESCUADRON_5` | Gemini + Qoder + Copilot + Antigravity y Mesas MoG | `maquina_nivel_0 (0,00 EUR)` |
 
 ## 4. Gobernanza Declarativa de `GitHub Projects V2` y `GitHub Discussions`
 - **Projects V2 (`mog.github-projects-governance.v1` `v1.6.0`):** `4` estados, `21` campos obligatorios, `8` vistas canónicas y reconciliador idempotente con CAS, rollback y readback.
